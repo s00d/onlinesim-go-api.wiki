@@ -8,27 +8,26 @@
 
 ```go
 import "github.com/s00d/onlinesim-go-api"
-client := NewClient("APIKEY", "en", "")
-driver = client.free()
+driver := NewClient("APIKEY", "en", "").Proxy()
 ```
 
 # Example
 
 ```go
 import "github.com/s00d/onlinesim-go-api"
-client := NewClient("", "en", "")
-driver = client.proxy()
-error, get = driver.getDays("shared") // error, get = driver.getTraffic("1GB")
+
+driver := NewClient("APIKEY", "en", "").Proxy()
+error, get = driver.GetDays("shared") // error, get = driver.GetTraffic("1GB")
 if error != nil {
   panic(error)
 }
-error, state = driver.state() // error, state = driver.stateOne(tzid)
+error, state = driver.State() // error, state = driver.StateOne(tzid)
 if error != nil {
   panic(error)
 }
 ```
 
-## getDays [[docs ru](https://onlinesim.ru/docs/api/ru#getproxy)] [[docs en](https://onlinesim.ru/docs/api/en#getproxy)]
+## GetDays [[docs ru](https://onlinesim.ru/docs/api/ru#getproxy)] [[docs en](https://onlinesim.ru/docs/api/en#getproxy)]
 
 Get new proxy
 
@@ -38,7 +37,7 @@ Get new proxy
 
 ***
 
-## getTraffic [[docs ru](https://onlinesim.ru/docs/api/ru#getproxy)] [[docs en](https://onlinesim.ru/docs/api/en#getproxy)]
+## GetTraffic [[docs ru](https://onlinesim.ru/docs/api/ru#getproxy)] [[docs en](https://onlinesim.ru/docs/api/en#getproxy)]
 
 Get new proxy
 
@@ -48,7 +47,7 @@ Get new proxy
 
 ***
 
-## state [[docs ru](https://onlinesim.ru/docs/api/ru#getstate35)] [[docs en](https://onlinesim.ru/docs/api/en#getstate35)]
+## State [[docs ru](https://onlinesim.ru/docs/api/ru#getstate35)] [[docs en](https://onlinesim.ru/docs/api/en#getstate35)]
 
 Get proxy list
 
@@ -58,7 +57,7 @@ Get proxy list
 
 ***
 
-## stateOne [[docs ru](https://onlinesim.ru/docs/api/ru#getstate35)] [[docs en](https://onlinesim.ru/docs/api/en#getstate35)]
+## StateOne [[docs ru](https://onlinesim.ru/docs/api/ru#getstate35)] [[docs en](https://onlinesim.ru/docs/api/en#getstate35)]
 
 Get selected proxy
 
@@ -68,7 +67,7 @@ Get selected proxy
 
 ***
 
-## changeIp [[docs ru](https://onlinesim.ru/docs/api/ru#changeip)] [[docs en](https://onlinesim.ru/docs/api/en#changeip)]
+## ChangeIp [[docs ru](https://onlinesim.ru/docs/api/ru#changeip)] [[docs en](https://onlinesim.ru/docs/api/en#changeip)]
 
 Change proxy ip
 
@@ -78,7 +77,7 @@ Change proxy ip
 
 ***
 
-## changeType [[docs ru](https://onlinesim.ru/docs/api/ru#changetype)] [[docs en](https://onlinesim.ru/docs/api/en#changetype)]
+## ChangeType [[docs ru](https://onlinesim.ru/docs/api/ru#changetype)] [[docs en](https://onlinesim.ru/docs/api/en#changetype)]
 
 Change proxy type
 
@@ -88,7 +87,7 @@ Change proxy type
 
 ***
 
-## setComment [[docs ru](https://onlinesim.ru/docs/api/ru#setcomment)] [[docs en](https://onlinesim.ru/docs/api/en#setcomment)]
+## SetComment [[docs ru](https://onlinesim.ru/docs/api/ru#setcomment)] [[docs en](https://onlinesim.ru/docs/api/en#setcomment)]
 
 Add comment to proxy
 

@@ -15,19 +15,16 @@ go get github.com/s00d/onlinesim-go-api
 ```go
 package main
 
-import (
-    "github.com/s00d/onlinesim-go-api"
-)
+import "github.com/s00d/onlinesim-go-api"
 
 func main() {
-    client := NewClient("", "en", "")
+    client := onlinesim.NewClient("", "en", "").Numbers()
     
-    error, data := client.GetNumber().get("vkcom", 7)
+    error, data := client.Get("vkcom", 7)
     if error != nil {
         panic(error)
     }
 
-    println("end")
     println(fmt.Sprintf("%+v\n", data))
 }
 ```

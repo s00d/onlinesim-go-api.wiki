@@ -4,28 +4,27 @@
 
 ```go
 import "github.com/s00d/onlinesim-go-api"
-client := NewClient("APIKEY", "en", "")
-driver = client.free()
+driver := NewClient("APIKEY", "en", "").User()
 ```
 
 # Example
 
 ```go
 import "github.com/s00d/onlinesim-go-api"
-client := NewClient("", "en", "")
-driver = client.user()
-error, balance = driver.balance()
+
+driver := NewClient("APIKEY", "en", "").User()
+error, balance = driver.Balance()
 if error != nil {
   panic(error)
 }
 ```
 
-## balance  [[docs ru](https://onlinesim.ru/docs/api/ru#getbalance)] [[docs en](https://onlinesim.ru/docs/api/en#getbalance)]
+## Balance  [[docs ru](https://onlinesim.ru/docs/api/ru#getbalance)] [[docs en](https://onlinesim.ru/docs/api/en#getbalance)]
 
 Get user balance and income
 
 ***
 
-## profile
+## Profile
 
 Get User profile

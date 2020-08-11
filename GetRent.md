@@ -6,36 +6,35 @@
 
 ```go
 import "github.com/s00d/onlinesim-go-api"
-client := NewClient("APIKEY", "en", "")
-driver = client.free()
+driver := NewClient("APIKEY", "en", "").Rent()
 ```
 
 # Example
 
 ```go
 import "github.com/s00d/onlinesim-go-api"
-client := NewClient("", "en", "")
-driver = client.rent()
-error, tariffs = driver.tariffs()
+
+driver := NewClient("APIKEY", "en", "").Rent()
+error, tariffs = driver.Tariffs()
 if error != nil {
   panic(error)
 }
-error, get = driver.get(7 , 1, false)
+error, get = driver.Get(7 , 1, false)
 if error != nil {
   panic(error)
 }
-error, state = driver.state() // error, state = driver.stateOne(tzid)
+error, state = driver.State() // error, state = driver.StateOne(tzid)
 if error != nil {
   panic(error)
 }
 
-error, close = driver.close() // error, state = driver.stateOne(tzid)
+error, close = driver.Close()
 if error != nil {
   panic(error)
 }
 ```
 
-## get [[docs ru](https://onlinesim.ru/docs/api/ru#getrentnum)] [[docs en](https://onlinesim.ru/docs/api/en#getrentnum)]
+## Get [[docs ru](https://onlinesim.ru/docs/api/ru#getrentnum)] [[docs en](https://onlinesim.ru/docs/api/en#getrentnum)]
 
 Get new rent number
 
@@ -47,13 +46,13 @@ Get new rent number
 
 ***
 
-## state [[docs ru](https://onlinesim.ru/docs/api/ru#getrentstate)] [[docs en](https://onlinesim.ru/docs/api/en#getrentstate)]
+## State [[docs ru](https://onlinesim.ru/docs/api/ru#getrentstate)] [[docs en](https://onlinesim.ru/docs/api/en#getrentstate)]
 
 Get numbers list
 
 ***
 
-## stateone [[docs ru](https://onlinesim.ru/docs/api/ru#getrentstate)] [[docs en](https://onlinesim.ru/docs/api/en#getrentstate)]
+## StateOne [[docs ru](https://onlinesim.ru/docs/api/ru#getrentstate)] [[docs en](https://onlinesim.ru/docs/api/en#getrentstate)]
 
 Get selected number
 
@@ -63,7 +62,7 @@ Get selected number
 
 ***
 
-## extend [[docs ru](https://onlinesim.ru/docs/api/ru#extendrentstate)] [[docs en](https://onlinesim.ru/docs/api/en#extendrentstate)]
+## Extend [[docs ru](https://onlinesim.ru/docs/api/ru#extendrentstate)] [[docs en](https://onlinesim.ru/docs/api/en#extendrentstate)]
 
 Extend user number
 
@@ -74,7 +73,7 @@ Extend user number
 
 ***
 
-## portreload [[docs ru](https://onlinesim.ru/docs/api/ru#portreload)] [[docs en](https://onlinesim.ru/docs/api/en#portreload)]
+## PortreLoad [[docs ru](https://onlinesim.ru/docs/api/ru#portreload)] [[docs en](https://onlinesim.ru/docs/api/en#portreload)]
 
 Reload selected port
 
@@ -84,13 +83,13 @@ Reload selected port
 
 ***
 
-## tariffs [[docs ru](https://onlinesim.ru/docs/api/ru#tariffsrent)] [[docs en](https://onlinesim.ru/docs/api/en#tariffsrent)]
+## Tariffs [[docs ru](https://onlinesim.ru/docs/api/ru#tariffsrent)] [[docs en](https://onlinesim.ru/docs/api/en#tariffsrent)]
 
 Rent tariffs
 
 ***
 
-## close [[docs ru](https://onlinesim.ru/docs/api/ru#closerentnum)] [[docs en](https://onlinesim.ru/docs/api/en#closerentnum)]
+## Close [[docs ru](https://onlinesim.ru/docs/api/ru#closerentnum)] [[docs en](https://onlinesim.ru/docs/api/en#closerentnum)]
 
 Close selected number
 

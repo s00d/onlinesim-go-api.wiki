@@ -6,36 +6,36 @@
 
 ```go
 import "github.com/s00d/onlinesim-go-api"
-client := NewClient("", "en", "")
-driver = client.free()
+
+driver := NewClient("APIKEY", "en", "").Numbers()
 ```
 
 # Example
 
 ```go
 import "github.com/s00d/onlinesim-go-api"
-client := NewClient("APIKEY", "en", "")
-driver = client.numbers()
-error, tariffs = driver.tariffs()
+
+driver := NewClient("APIKEY", "en", "").Numbers()
+error, tariffs = driver.Tariffs()
 if error != nil {
   panic(error)
 }
-error, get = driver.get("vkcom", 7)
+error, get = driver.Get("vkcom", 7)
 if error != nil {
   panic(error)
 }
-error, state = driver.state() // error, state = driver.stateOne(tzid)
+error, state = driver.State() // error, state = driver.StateOne(tzid)
 if error != nil {
   panic(error)
 }
-error, messages = driver.messages(state[0].number)
+error, messages = driver.Messages(state[0].number)
 if error != nil {
   panic(error)
 }
 ```
 
 
-## get [[docs ru](https://onlinesim.ru/docs/api/ru#getnum)] [[docs en](https://onlinesim.ru/docs/api/en#getnum)]
+## Get [[docs ru](https://onlinesim.ru/docs/api/ru#getnum)] [[docs en](https://onlinesim.ru/docs/api/en#getnum)]
 
 Get new number for service
 
@@ -46,7 +46,7 @@ Get new number for service
 
 ***
 
-## price [[docs ru](https://onlinesim.ru/docs/api/ru#getprice)] [[docs en](https://onlinesim.ru/docs/api/en#getprice)]
+## Price [[docs ru](https://onlinesim.ru/docs/api/ru#getprice)] [[docs en](https://onlinesim.ru/docs/api/en#getprice)]
 
 Get service price
 
@@ -58,7 +58,7 @@ Get service price
 
 ***
 
-## state [[docs ru](https://onlinesim.ru/docs/api/ru#getstate)] [[docs en](https://onlinesim.ru/docs/api/en#getstate)]
+## State [[docs ru](https://onlinesim.ru/docs/api/ru#getstate)] [[docs en](https://onlinesim.ru/docs/api/en#getstate)]
 
 Get list number for service
 
@@ -69,7 +69,7 @@ Get list number for service
 
 ***
 
-## stateOne [[docs ru](https://onlinesim.ru/docs/api/ru#getstate)] [[docs en](https://onlinesim.ru/docs/api/en#getstate)]
+## StateOne [[docs ru](https://onlinesim.ru/docs/api/ru#getstate)] [[docs en](https://onlinesim.ru/docs/api/en#getstate)]
 
 Get selected number for service
 
@@ -80,7 +80,7 @@ Get selected number for service
 
 ***
 
-## next [[docs ru](https://onlinesim.ru/docs/api/ru#setoperationrevise)] [[docs en](https://onlinesim.ru/docs/api/en#setoperationrevise)]
+## Next [[docs ru](https://onlinesim.ru/docs/api/ru#setoperationrevise)] [[docs en](https://onlinesim.ru/docs/api/en#setoperationrevise)]
 
 select next message
 
@@ -90,7 +90,7 @@ select next message
 
 ***
 
-## close [[docs ru](https://onlinesim.ru/docs/api/ru#setoperationok)] [[docs en](https://onlinesim.ru/docs/api/en#setoperationok)]
+## Close [[docs ru](https://onlinesim.ru/docs/api/ru#setoperationok)] [[docs en](https://onlinesim.ru/docs/api/en#setoperationok)]
 
 Close selected number for service
 
@@ -100,6 +100,6 @@ Close selected number for service
 
 ***
 
-## tariffs [[docs ru](https://onlinesim.ru/docs/api/ru#getnumbersstats)] [[docs en](https://onlinesim.ru/docs/api/en#getnumbersstats)]
+## Tariffs [[docs ru](https://onlinesim.ru/docs/api/ru#getnumbersstats)] [[docs en](https://onlinesim.ru/docs/api/en#getnumbersstats)]
 
 List tariffs for number for service

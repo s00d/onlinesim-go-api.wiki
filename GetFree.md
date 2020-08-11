@@ -8,37 +8,35 @@
 
 ```go
 import "github.com/s00d/onlinesim-go-api"
-client := NewClient("APIKEY", "en", "")
-driver = client.free()
+driver := NewClient("APIKEY", "en", "").Free()
 ```
 
 # Example
 
 ```go
 import "github.com/s00d/onlinesim-go-api"
-client := NewClient("", "en", "")
-driver = client.free()
-error, countries = driver.countries()
+driver := NewClient("", "en", "").Free()
+error, countries = driver.Countries()
 if error != nil {
   panic(error)
 }
-error, numbers = driver.numbers(countries[0].country)
+error, numbers = driver.Numbers(countries[0].country)
 if error != nil {
   panic(error)
 }
-error, messages = driver.messages(numbers[0].number)
+error, messages = driver.Messages(numbers[0].number)
 if error != nil {
   panic(error)
 }
 ```
 
-## countries [[docs ru](https://onlinesim.ru/docs/api/ru#getfreecountrylist)] [[docs en](https://onlinesim.ru/docs/api/en#getfreecountrylist)]
+## Countries [[docs ru](https://onlinesim.ru/docs/api/ru#getfreecountrylist)] [[docs en](https://onlinesim.ru/docs/api/en#getfreecountrylist)]
 
 Get country list
 
 ***
 
-## numbers [[docs ru](https://onlinesim.ru/docs/api/ru#getfreephonelist)] [[docs en](https://onlinesim.ru/docs/api/en#getfreephonelist)]
+## Numbers [[docs ru](https://onlinesim.ru/docs/api/ru#getfreephonelist)] [[docs en](https://onlinesim.ru/docs/api/en#getfreephonelist)]
 
 Get numbers list
 
@@ -48,7 +46,7 @@ Get numbers list
 
 ***
 
-## messages [[docs ru](https://onlinesim.ru/docs/api/ru#getfreephonelist)] [[docs en](https://onlinesim.ru/docs/api/en#getfreephonelist)]
+## Messages [[docs ru](https://onlinesim.ru/docs/api/ru#getfreephonelist)] [[docs en](https://onlinesim.ru/docs/api/en#getfreephonelist)]
 
 Get messages
 
