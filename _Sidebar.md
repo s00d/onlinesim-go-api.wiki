@@ -9,8 +9,6 @@
 * [Rent](https://github.com/s00d/onlinesim-go-api/wiki/Rent) — long-term numbers
 * [User](https://github.com/s00d/onlinesim-go-api/wiki/User) — balance & profile
 * [Free](https://github.com/s00d/onlinesim-go-api/wiki/Free) — public free numbers
-* [Proxy](https://github.com/s00d/onlinesim-go-api/wiki/Proxy) — onlinesim proxies
-* [OnlineProxy](https://github.com/s00d/onlinesim-go-api/wiki/OnlineProxy) — onlineproxy.io
 * [Webhooks](https://github.com/s00d/onlinesim-go-api/wiki/Webhooks) — push SMS to your URL
 
 **Testing**

@@ -1,6 +1,6 @@
 # onlinesim-go-api
 
-Typed Go client for the [OnlineSim](https://onlinesim.io) SMS API — temporary numbers, rent, free numbers, proxies, webhooks, onlineproxy.io, and a built-in HTTP mock for tests.
+Typed Go client for the [OnlineSim](https://onlinesim.io) SMS API — temporary numbers, rent, free numbers, webhooks, and a built-in HTTP mock for tests.
 
 | | |
 |:--|:--|
@@ -85,8 +85,6 @@ client := onlinesim.New("your-apikey",
 | [Rent](Rent) | `client.Rent()` | Long-term number rent |
 | [User](User) | `client.User()` | Balance, profile, payments, webhook settings |
 | [Free](Free) | `client.Free()` | Public free numbers & messages |
-| [Proxy](Proxy) | `client.Proxy()` | OnlineSim proxies |
-| [OnlineProxy](OnlineProxy) | `client.OnlineProxy()` | onlineproxy.io |
 | [Webhooks](Webhooks) | inbound + `User` | Push SMS JSON to your URL |
 | [Mock](Mock) | `.../v2/mock` | Local HTTP mock for CI / unit tests |
 
