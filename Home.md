@@ -1,53 +1,100 @@
-# Onlinesim GO API
+# onlinesim-go-api
 
-Wrapper for automatic reception of SMS-messages by onlinesim.ru
+Typed Go client for the [OnlineSim](https://onlinesim.io) SMS API — temporary numbers, rent, free numbers, proxies, webhooks, onlineproxy.io, and a built-in HTTP mock for tests.
 
-## Where apikey?
+| | |
+|:--|:--|
+| **Module** | [`github.com/s00d/onlinesim-go-api/v2`](https://pkg.go.dev/github.com/s00d/onlinesim-go-api/v2) |
+| **API docs** | [pkg.go.dev](https://pkg.go.dev/github.com/s00d/onlinesim-go-api/v2) |
+| **License** | Apache-2.0 |
 
-You need to create an account [HERE](https://onlinesim.ru/auth/register) and go to profile to get [APIKEY](https://onlinesim.ru/v2/pages/profile)
+---
 
-### Installation
-You can install or upgrade package with:
+## Get an API key
+
+1. [Create an account](https://onlinesim.io/auth/register)
+2. Open [Profile](https://onlinesim.io/v2/pages/profile) → copy your apikey
+
+---
+
+## Installation
+
 ```bash
-go get github.com/s00d/onlinesim-go-api
+go get github.com/s00d/onlinesim-go-api/v2
 ```
-### Example
+
+```go
+import onlinesim "github.com/s00d/onlinesim-go-api/v2"
+```
+
+For the reusable mock (tests / offline integration):
+
+```go
+import "github.com/s00d/onlinesim-go-api/v2/mock"
+```
+
+---
+
+## Quick start
+
 ```go
 package main
 
-import "github.com/s00d/onlinesim-go-api"
+import (
+	"context"
+	"fmt"
+
+	onlinesim "github.com/s00d/onlinesim-go-api/v2"
+)
 
 func main() {
-    client := onlinesim.NewClient("", "en", "").Numbers()
-    
-    error, data := client.Get("vkcom", 7)
-    if error != nil {
-        panic(error)
-    }
-
-    println(fmt.Sprintf("%+v\n", data))
+	client := onlinesim.New("your-apikey")
+	balance, err := client.User().Balance(context.Background())
+	if err != nil {
+		panic(err)
+	}
+	fmt.Println("balance =", balance.Balance)
 }
 ```
 
-## Documentation
+### Client options
 
-All documentation is in the wiki of this project - **[Documentation](https://github.com/s00d/onlinesim-go-api/wiki)**
+| Name | Description |
+|:-----|:------------|
+| `WithLang` | Locale (`en` / `ru`), optional |
+| `WithDevID` | Developer id, optional |
+| `WithOAuth` | OAuth bearer token, optional |
+| `WithBaseURL` | Override API base URL (also used with [Mock](Mock)) |
+| `WithHTTPClient` | Custom `*http.Client` |
+| `WithRateLimit` | Requests per second (default `2`; `0` disables) |
 
-## Bugs
+```go
+client := onlinesim.New("your-apikey",
+	onlinesim.WithLang("en"),
+	onlinesim.WithDevID(123),
+)
+```
 
-If you have any problems, please create Issues here 
-https://github.com/s00d/onlinesim-go-api/issues
+---
 
-## API
+## Modules
 
-[GetUser API](https://github.com/s00d/onlinesim-go-api/wiki/GetUser) 
+| Module | Access | What it covers |
+|:-------|:-------|:---------------|
+| [Numbers](Numbers) | `client.Numbers()` | Temporary SMS numbers, `WaitCode`, tariffs |
+| [Rent](Rent) | `client.Rent()` | Long-term number rent |
+| [User](User) | `client.User()` | Balance, profile, payments, webhook settings |
+| [Free](Free) | `client.Free()` | Public free numbers & messages |
+| [Proxy](Proxy) | `client.Proxy()` | OnlineSim proxies |
+| [OnlineProxy](OnlineProxy) | `client.OnlineProxy()` | onlineproxy.io |
+| [Webhooks](Webhooks) | inbound + `User` | Push SMS JSON to your URL |
+| [Mock](Mock) | `.../v2/mock` | Local HTTP mock for CI / unit tests |
 
-[GetNumbers API](https://github.com/s00d/onlinesim-go-api/wiki/GetNumbers) 
+Default country dial code is **`7`** (`DefaultCountry`) when `Country` is omitted.
 
-[GetRent API](https://github.com/s00d/onlinesim-go-api/wiki/GetRent) 
+---
 
-[GetProxy API](https://github.com/s00d/onlinesim-go-api/wiki/GetProxy) 
+## Official OnlineSim docs
 
-[GetForward API](https://github.com/s00d/onlinesim-go-api/wiki/GetForward) 
-
-[GetFree API](https://github.com/s00d/onlinesim-go-api/wiki/GetFree) 
+* [OpenAPI · English](https://onlinesim.io/openapi_docs/Onlinesim-API-UN/info)
+* [OpenAPI · Russian](https://onlinesim.io/openapi_docs/ru/Onlinesim-API-UN/info)

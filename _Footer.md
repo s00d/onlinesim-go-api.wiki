@@ -1,1 +1,1 @@
-© 2013 - 2020. **OnlineSim LLC**
+[Repository](https://github.com/s00d/onlinesim-go-api) · [pkg.go.dev](https://pkg.go.dev/github.com/s00d/onlinesim-go-api/v2) · [OpenAPI](https://onlinesim.io/openapi_docs/Onlinesim-API-UN/info) · Apache-2.0
